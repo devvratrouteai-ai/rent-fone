@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ashGray;
+  }
+  body {
+    @apply bg-silk text-jetGray font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .auth-input-field {
+    @apply w-full px-4 py-3 border border-ashGray/50 rounded-xl bg-alabaster text-jetGray placeholder-coolGray focus:outline-none focus:ring-2 focus:ring-champagne focus:border-champagne transition-all duration-300;
+  }
+  
+  .auth-button {
+    @apply w-full bg-gradient-to-r from-champagne to-coral text-alabaster px-6 py-3 rounded-xl font-bold text-lg hover:shadow-glow-lg transition-all duration-300 interactive-button disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .luxury-card {
+    @apply bg-alabaster rounded-2xl shadow-luxury border border-ashGray/20 transition-all duration-300;
+  }
+  
+  .luxury-card:hover {
+    @apply shadow-luxury-lg border-champagne/30 transform -translate-y-1;
+  }
+  
+  .luxury-button {
+    @apply bg-gradient-to-r from-champagne to-coral text-alabaster px-6 py-3 rounded-xl font-semibold hover:shadow-glow-lg transition-all duration-300 interactive-button;
+  }
+  
+  .luxury-button-outline {
+    @apply border-2 border-champagne text-champagne px-6 py-3 rounded-xl font-semibold hover:bg-champagne hover:text-alabaster transition-all duration-300;
+  }
+  
+  .gap-form-field {
+    @apply space-y-4;
+  }
+  
+  .text-primary {
+    @apply text-champagne;
+  }
+  
+  .text-primary-hover {
+    @apply text-coral;
+  }
+  
+  .text-secondary {
+    @apply text-coolGray;
+  }
+  
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes phone-handoff {
+  0% { transform: translateX(-100px) rotate(-10deg); opacity: 0; }
+  25% { transform: translateX(-50px) rotate(-5deg); opacity: 0.5; }
+  50% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+  75% { transform: translateX(50px) rotate(5deg); opacity: 0.5; }
+  100% { transform: translateX(100px) rotate(10deg); opacity: 0; }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.gradient-bg {
+  background: linear-gradient(-45deg, #1A1A1A, #D4AF37, #EF7F73, #FFFFFF);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.phone-handoff {
+  animation: phone-handoff 4s ease-in-out infinite;
+}
+
+/* Interactive elements */
+.interactive-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(176, 176, 176, 0.15);
+}
+
+.interactive-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.interactive-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.interactive-button:hover::before {
+  left: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EF7F73;
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #D4AF37, #EF7F73);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid #B0B0B0;
+  border-top: 3px solid #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Status badges */
+.status-pending {
+  @apply bg-yellow-50 text-yellow-700 border border-yellow-200;
+}
+
+.status-approved {
+  @apply bg-green-50 text-green-700 border border-green-200;
+}
+
+.status-rejected {
+  @apply bg-red-50 text-red-700 border border-red-200;
+}
+
+.status-active {
+  @apply bg-blue-50 text-blue-700 border border-blue-200;
+}
+
+.status-completed {
+  @apply bg-gray-50 text-gray-700 border border-gray-200;
+}
+
+/* Chat Bot Styles */
+.chatbot-container {
+  @apply fixed bottom-4 right-4 z-50;
+}
+
+.chatbot-toggle {
+  @apply w-14 h-14 bg-gradient-to-r from-champagne to-coral text-alabaster rounded-full shadow-luxury flex items-center justify-center cursor-pointer hover:shadow-glow-lg transition-all duration-300;
+}
+
+.chatbot-window {
+  @apply absolute bottom-16 right-0 w-80 h-96 bg-alabaster rounded-2xl shadow-luxury-lg border border-ashGray/20 flex flex-col;
+}
+
+.chatbot-header {
+  @apply bg-gradient-to-r from-champagne to-coral text-alabaster p-4 rounded-t-2xl flex items-center justify-between;
+}
+
+.chatbot-messages {
+  @apply flex-1 p-4 overflow-y-auto space-y-3;
+}
+
+.chatbot-input {
+  @apply p-4 border-t border-ashGray/20;
+}
+
+.message-user {
+  @apply bg-champagne/10 text-jetGray p-3 rounded-lg ml-8;
+}
+
+.message-bot {
+  @apply bg-ashGray/10 text-jetGray p-3 rounded-lg mr-8;
+}
+
+/* Responsive design helpers */
+@media (max-width: 768px) {
+  .phone-handoff {
+    animation-duration: 6s;
+  }
+  
+  .interactive-card:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .chatbot-window {
+    @apply w-72 h-80;
+  }
+}
